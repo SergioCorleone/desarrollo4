@@ -32,4 +32,19 @@ class funciones:
         clases_de_animales = ['Mamífero', 'Ave', 'Reptil', 'Anfibio', 'Pez', 'Insecto']
         nombre = input("Ingrese el nombre del animal: ")
         clase = input("Ingrese la clase del animal:(Mamífero, Ave, Reptil, Anfibio, Pez, Insecto) ")
+        if clase in clases_de_animales:
+            categoria = clase
+        else:
+            print("Clase no válida. Por favor, ingrese una clase válida.")
+            return None
+        print("Las características disponibles son: pelo,plumas,huevos,leche,vuela,acuatico,depredador,dientes,espinazo,respira,venenoso,aletas,patas,cola,domestico,tamanio_gato")
+        caracteristicas_input = input("Ingrese las características del animal (separadas por comas): ")
+        caracteristicas = [caracteristica.strip() for caracteristica in caracteristicas_input.split(',')]
+        return Animal(nombre, categoria, caracteristicas)
 
+    def menu(self):
+        print("Bienvenido al Zoológico")
+        print("1. Listar animales por categoría")
+        print("2. Listar animales por característica")
+        print("3. Agregar un nuevo animal")
+        print("4. Salir")
